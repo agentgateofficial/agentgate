@@ -6,7 +6,8 @@
   "scripts": {
     "demo": "ts-node src/simplified-demo.ts",
     "demo:devnet": "NETWORK=devnet ts-node src/simplified-demo.ts",
-    "demo:jupiter": "ts-node src/jupiter-swap-demo.ts"
+    "demo:jupiter": "ts-node src/jupiter-swap-demo.ts",
+    "jupiter-demo": "ts-node src/jupiter-demo.ts"
   },
   "dependencies": {
     "agentgate-sdk": "file:../sdk",
