@@ -14,9 +14,7 @@ import {
   formatRequestForDisplay,
   AGENTGATE_PROGRAM_ID,
 } from './utils';
-
-// Import the IDL — will be copied from target/idl/agent_gate.json after building
-// import idl from './idl/agent_gate.json';
+import idl from './idl/agent_gate.json';
 
 export class AgentGateClient {
   private program: anchor.Program;
@@ -34,10 +32,8 @@ export class AgentGateClient {
       { commitment: 'confirmed' }
     );
     
-    // Note: IDL will be loaded once available after build
-    // this.program = new anchor.Program(idl as any, this.programId, provider);
-    // For now, we'll throw an error
-    throw new Error('IDL not yet available - build the program first');
+    // Load the program with the IDL
+    this.program = new anchor.Program(idl as anchor.Idl, provider);
   }
 
   /**
@@ -178,7 +174,7 @@ export class AgentGateClient {
   ): Promise<ApprovalRequest | null> {
     const [requestPda] = getRequestPda(requester, requestId, this.programId);
     try {
-      const account = await this.program.account.approvalRequest.fetch(requestPda);
+      const account = await (this.program.account as any).approvalRequest.fetch(requestPda);
       return formatRequestForDisplay(requestPda, account as any);
     } catch {
       return null;
@@ -190,7 +186,7 @@ export class AgentGateClient {
    */
   async getRequestByAddress(address: PublicKey): Promise<ApprovalRequest | null> {
     try {
-      const account = await this.program.account.approvalRequest.fetch(address);
+      const account = await (this.program.account as any).approvalRequest.fetch(address);
       return formatRequestForDisplay(address, account as any);
     } catch {
       return null;
@@ -202,7 +198,7 @@ export class AgentGateClient {
    * Used by the web dashboard to show pending requests for a human.
    */
   async getRequestsForApprover(approver: PublicKey): Promise<ApprovalRequest[]> {
-    const accounts = await this.program.account.approvalRequest.all([
+    const accounts = await (this.program.account as any).approvalRequest.all([
       {
         memcmp: {
           offset: 8 + 32, // discriminator + requester
@@ -211,7 +207,7 @@ export class AgentGateClient {
       },
     ]);
 
-    return accounts.map((a) =>
+    return accounts.map((a: any) =>
       formatRequestForDisplay(a.publicKey, a.account as any)
     );
   }
@@ -221,7 +217,7 @@ export class AgentGateClient {
    * Used by agents to check their own request statuses.
    */
   async getRequestsForRequester(requester: PublicKey): Promise<ApprovalRequest[]> {
-    const accounts = await this.program.account.approvalRequest.all([
+    const accounts = await (this.program.account as any).approvalRequest.all([
       {
         memcmp: {
           offset: 8, // discriminator
@@ -230,7 +226,7 @@ export class AgentGateClient {
       },
     ]);
 
-    return accounts.map((a) =>
+    return accounts.map((a: any) =>
       formatRequestForDisplay(a.publicKey, a.account as any)
     );
   }

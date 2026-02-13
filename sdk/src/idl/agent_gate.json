@@ -1,0 +1,684 @@
+{
+  "address": "3kMND9Qd9oFWZQATFrc3bhKzoBr6HCCHjGEFwQqCvNFt",
+  "metadata": {
+    "name": "agent_gate",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "approve_request",
+      "discriminator": [
+        89,
+        68,
+        167,
+        104,
+        93,
+        25,
+        178,
+        205
+      ],
+      "accounts": [
+        {
+          "name": "approval_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.requester",
+                "account": "ApprovalRequest"
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.request_id",
+                "account": "ApprovalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_request",
+      "discriminator": [
+        65,
+        196,
+        177,
+        247,
+        83,
+        151,
+        33,
+        130
+      ],
+      "accounts": [
+        {
+          "name": "approval_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.requester",
+                "account": "ApprovalRequest"
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.request_id",
+                "account": "ApprovalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "requester",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_request",
+      "discriminator": [
+        219,
+        191,
+        93,
+        237,
+        18,
+        44,
+        42,
+        84
+      ],
+      "accounts": [
+        {
+          "name": "approval_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "requester"
+              },
+              {
+                "kind": "arg",
+                "path": "request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "requester",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "approver"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "request_id",
+          "type": "u64"
+        },
+        {
+          "name": "action_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        },
+        {
+          "name": "expires_in_seconds",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "mark_executed",
+      "discriminator": [
+        48,
+        99,
+        75,
+        230,
+        190,
+        61,
+        49,
+        134
+      ],
+      "accounts": [
+        {
+          "name": "approval_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.requester",
+                "account": "ApprovalRequest"
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.request_id",
+                "account": "ApprovalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "requester",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "reject_request",
+      "discriminator": [
+        11,
+        232,
+        75,
+        149,
+        197,
+        137,
+        152,
+        208
+      ],
+      "accounts": [
+        {
+          "name": "approval_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.requester",
+                "account": "ApprovalRequest"
+              },
+              {
+                "kind": "account",
+                "path": "approval_request.request_id",
+                "account": "ApprovalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "signer": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ApprovalRequest",
+      "discriminator": [
+        218,
+        31,
+        143,
+        48,
+        31,
+        76,
+        79,
+        36
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "RequestApproved",
+      "discriminator": [
+        158,
+        196,
+        69,
+        207,
+        98,
+        44,
+        119,
+        187
+      ]
+    },
+    {
+      "name": "RequestCancelled",
+      "discriminator": [
+        91,
+        56,
+        197,
+        156,
+        87,
+        157,
+        214,
+        67
+      ]
+    },
+    {
+      "name": "RequestCreated",
+      "discriminator": [
+        102,
+        44,
+        0,
+        225,
+        163,
+        110,
+        167,
+        187
+      ]
+    },
+    {
+      "name": "RequestExecuted",
+      "discriminator": [
+        254,
+        115,
+        238,
+        135,
+        55,
+        132,
+        6,
+        62
+      ]
+    },
+    {
+      "name": "RequestRejected",
+      "discriminator": [
+        92,
+        222,
+        126,
+        51,
+        111,
+        175,
+        57,
+        199
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "DescriptionTooLong",
+      "msg": "Description exceeds 280 characters"
+    },
+    {
+      "code": 6001,
+      "name": "MetadataUriTooLong",
+      "msg": "Metadata URI exceeds 200 characters"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidExpiry",
+      "msg": "Invalid expiry duration"
+    },
+    {
+      "code": 6003,
+      "name": "SelfApprovalNotAllowed",
+      "msg": "Cannot approve your own request"
+    },
+    {
+      "code": 6004,
+      "name": "UnauthorizedApprover",
+      "msg": "Only the designated approver can approve/reject"
+    },
+    {
+      "code": 6005,
+      "name": "UnauthorizedRequester",
+      "msg": "Only the requester can cancel/mark executed"
+    },
+    {
+      "code": 6006,
+      "name": "RequestNotPending",
+      "msg": "Request is not in Pending status"
+    },
+    {
+      "code": 6007,
+      "name": "RequestNotApproved",
+      "msg": "Request is not in Approved status"
+    },
+    {
+      "code": 6008,
+      "name": "RequestExpired",
+      "msg": "Request has expired"
+    }
+  ],
+  "types": [
+    {
+      "name": "ApprovalRequest",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "requester",
+            "docs": [
+              "The wallet that created this request (agent)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "docs": [
+              "The wallet that must approve/reject (human)"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "action_hash",
+            "docs": [
+              "SHA-256 hash of the action details"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "description",
+            "docs": [
+              "Human-readable description (max 280 chars)"
+            ],
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "docs": [
+              "Current status"
+            ],
+            "type": {
+              "defined": {
+                "name": "RequestStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "docs": [
+              "Unix timestamp when created"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "updated_at",
+            "docs": [
+              "Unix timestamp when last updated"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "expires_at",
+            "docs": [
+              "Unix timestamp when this expires (0 = never)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "request_id",
+            "docs": [
+              "Unique request ID (client-generated u64)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "metadata_uri",
+            "docs": [
+              "Optional URI for extended metadata (max 200 chars)"
+            ],
+            "type": "string"
+          },
+          {
+            "name": "threshold",
+            "docs": [
+              "Number of approvals required (1 for v1, future: M-of-N)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "approvals_count",
+            "docs": [
+              "Number of approvals received so far"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "_reserved",
+            "docs": [
+              "Reserved for future fields (multi-approver list, etc.)"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                64
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestApproved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "action_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "action_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestRejected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Pending"
+          },
+          {
+            "name": "Approved"
+          },
+          {
+            "name": "Rejected"
+          },
+          {
+            "name": "Cancelled"
+          },
+          {
+            "name": "Executed"
+          },
+          {
+            "name": "Expired"
+          }
+        ]
+      }
+    }
+  ]
+}
