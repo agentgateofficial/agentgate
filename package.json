@@ -1,0 +1,38 @@
+{
+  "name": "agentgate",
+  "version": "0.1.0",
+  "description": "On-chain human approval protocol for AI agent actions on Solana",
+  "private": true,
+  "workspaces": [
+    "sdk",
+    "app",
+    "demo"
+  ],
+  "scripts": {
+    "build:program": "anchor build",
+    "test:program": "anchor test",
+    "build:sdk": "cd sdk && yarn build",
+    "build:app": "cd app && yarn build",
+    "dev:app": "cd app && yarn dev",
+    "demo": "cd demo && ts-node src/jupiter-swap-demo.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/petrykiw/agentgate.git"
+  },
+  "keywords": [
+    "solana",
+    "ai",
+    "agent",
+    "approval",
+    "agentgate",
+    "anchor",
+    "blockchain"
+  ],
+  "author": "AgentGate Builder",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  }
+}
