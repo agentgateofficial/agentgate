@@ -24,8 +24,8 @@ const RPC_URL = NETWORK === 'devnet'
 const PROGRAM_ID = new PublicKey('3kMND9Qd9oFWZQATFrc3bhKzoBr6HCCHjGEFwQqCvNFt');
 
 // Jupiter API endpoints
-const JUPITER_QUOTE_API = 'https://quote-api.jup.ag/v6/quote';
-const JUPITER_SWAP_API = 'https://quote-api.jup.ag/v6/swap';
+const JUPITER_QUOTE_API = 'https://lite-api.jup.ag/swap/v1/quote';
+const JUPITER_SWAP_API = 'https://lite-api.jup.ag/swap/v1/swap';
 
 // Token mints
 const SOL_MINT = 'So11111111111111111111111111111111111111112';
