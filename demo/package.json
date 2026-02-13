@@ -4,8 +4,9 @@
   "description": "Demo showing AgentGate in action with Jupiter swap",
   "private": true,
   "scripts": {
-    "demo": "ts-node src/jupiter-swap-demo.ts",
-    "demo:devnet": "NETWORK=devnet ts-node src/jupiter-swap-demo.ts"
+    "demo": "ts-node src/simplified-demo.ts",
+    "demo:devnet": "NETWORK=devnet ts-node src/simplified-demo.ts",
+    "demo:jupiter": "ts-node src/jupiter-swap-demo.ts"
   },
   "dependencies": {
     "agentgate-sdk": "file:../sdk",
